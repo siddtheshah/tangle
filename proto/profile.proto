@@ -12,8 +12,8 @@ message Profile {
     string name = 2;
     // Subject's bio.
     string bio = 3;
-    // Profile image CID on IPFS.
-    string image_cid = 4;
+    // Profile image CIDs on IPFS.
+    repeated string profile_image_cids = 4;
 
     enum Gender {
         UNKNOWN = 0; // Should not exist
