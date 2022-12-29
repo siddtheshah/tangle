@@ -2,12 +2,12 @@ syntax = "proto3";
 
 option go_package = "./";
 
-message Profile {
-    // A pair of IDs generated via a UUID function. We should ensure a mechanism to avoid purposeful collisions.
-    uint64 primary_id = 1;
-    // These IDs can be concatenated to get a combined ID, which should have sufficient sparsity to avoid random collisions.
-    uint64 secondary_id = 5;
+import "proto/state.proto";
 
+// The personal data of a profile, which is hosted on IPFS.
+message ProfileData {
+
+    AccountId id = 1;
     // Subject's name.
     string name = 2;
     // Subject's bio.
@@ -16,9 +16,9 @@ message Profile {
     repeated string profile_image_cids = 4;
 
     enum Gender {
-        UNKNOWN = 0; // Should not exist
-        FEMALE = 1;
-        MALE = 2;
+        GENDER_UNKNOWN = 0; // Should not exist
+        GENDER_FEMALE = 1;
+        GENDER_MALE = 2;
         // Tangle doesn't support non-bipartite (and thus non-CIS) matching, currently. 
     }
     // Subject's gender.

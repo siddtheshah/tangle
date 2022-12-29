@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option go_package = "./";
+
+message AccountId {
+    // A pair of IDs generated via a UUID function. We should ensure a mechanism to avoid purposeful collisions.
+    uint64 primary_id = 1;
+    // These IDs can be concatenated to get a combined ID, which should have sufficient sparsity to avoid random collisions.
+    uint64 secondary_id = 5;
+}
+
+message ProfileState {
+    enum State {
+        PROFILE_STATE_UNKNOWN = 0;
+        PROFILE_STATE_MATCHED = 1;
+        PROFILE_STATE_ACTIVE = 2;
+        PROFILE_STATE_INACTIVE = 3;
+        PROFILE_STATE_UNPAIRED = 4;
+        PROFILE_STATE_BANNED = 5;
+    }
+
+    // Current transactional state of the profile.
+    State state = 1;
+    // The paired partner account to this one.
+    AccountId paired_partner = 2;
+}

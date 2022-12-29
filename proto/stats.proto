@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option go_package = "./";
+
+message ProfileStats {
+    // When the account was created.
+    uint64 account_creation_time = 1;
+    // How many times this account has matched with another.
+    uint32 num_prior_matches = 2;
+    // Holistic ranking boosters.
+    CompositeRankingScores composite_ranking_scores = 3;
+}
+
+message CompositeRankingScores {
+    // Based on an algorithm which computes how truthful and well-behaved the user is.
+    float social_trust_score = 1;
+    // Rotation boost, which is based on users being attentive while their profile is active.
+    float rotation_boost = 2;
+}
